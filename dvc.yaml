@@ -1,0 +1,12 @@
+stages:
+  train:
+    cmd: python src/training/train_model.py
+    deps:
+      - src/training/train_model.py
+      - data/raw/productivity_data.csv
+      - params.yaml
+    outs:
+      - models/
+    metrics:
+      - mlruns/  # optional — only if you log custom metrics elsewhere
+
